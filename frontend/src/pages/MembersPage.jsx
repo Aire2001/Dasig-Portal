@@ -358,7 +358,7 @@ const MEMBERS_CSS = `
 export default function MembersPage() {
   const [searchParams] = useSearchParams();
   const [members, setMembers]   = useState(DEFAULT_REGION7_MEMBERS);
-  const [loading, setLoading]   = useState(true);
+  const [loading, setLoading]   = useState(false);
   const [selected, setSelected] = useState(null);
   const [search, setSearch]     = useState('');
   const [typeF, setTypeF]       = useState('All');
@@ -367,12 +367,24 @@ export default function MembersPage() {
   function mergeWithDefaults(list) {
     if (!Array.isArray(list) || list.length === 0) return DEFAULT_REGION7_MEMBERS;
     const sanitized = list.map(sanitizeMember);
-    const seen = new Set(sanitized.map(m => (m.abbr || '').toLowerCase()));
-    const merged = [...sanitized];
+    const byAbbr = new Map();
+    for (const m of sanitized) {
+      if (m && m.abbr) byAbbr.set(m.abbr.toLowerCase(), m);
+    }
+    const merged = [];
+    const usedAbbrs = new Set();
     for (const def of DEFAULT_REGION7_MEMBERS) {
-      if (!seen.has(def.abbr.toLowerCase())) {
-        merged.push(def);
-        seen.add(def.abbr.toLowerCase());
+      const key = def.abbr.toLowerCase();
+      const existing = byAbbr.get(key);
+      merged.push(existing ? { ...def, ...existing, id: def.id } : def);
+      usedAbbrs.add(key);
+    }
+    let nextId = DEFAULT_REGION7_MEMBERS.length + 1;
+    for (const m of sanitized) {
+      const key = (m.abbr || '').toLowerCase();
+      if (key && !usedAbbrs.has(key)) {
+        merged.push({ ...m, id: nextId++ });
+        usedAbbrs.add(key);
       }
     }
     return merged;
@@ -822,7 +834,7 @@ export default function MembersPage() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%, 300px),1fr))', gap: 20 }}>
                 {filteredMembers.map((m, i) => (
                   <MemberCard
-                    key={m.id}
+                    key={m.abbr || m.id}
                     member={m}
                     grad={MEMBER_GRADS[i % MEMBER_GRADS.length]}
                     index={i}

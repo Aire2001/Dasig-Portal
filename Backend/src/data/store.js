@@ -56,7 +56,7 @@ const events = [
     category: 'Summit',
     enrolled: 23,
     total: 180,
-    description: 'The annual summit gathers all six Region VII consortium institutions for a three-day innovation forum, research showcase, and networking event in Cebu City.',
+    description: 'The annual summit gathers all 12 Region VII consortium institutions for a three-day innovation forum, research showcase, and networking event in Cebu City.',
     registrations: [],
   },
   {
@@ -188,13 +188,18 @@ const trainings = [
 ];
 
 const members = [
-  { id: 1, abbr: 'CIT-U', full: 'Cebu Institute of Technology - University', campus: 'N. Bacalso Ave, Cebu City', type: 'Private University' },
-  { id: 2, abbr: 'UP',    full: 'University of the Philippines Cebu', campus: 'Lahug, Cebu City', type: 'State University' },
-  { id: 3, abbr: 'USC',   full: 'University of San Carlos', campus: 'Talamban & Downtown, Cebu City', type: 'Private University' },
-  { id: 4, abbr: 'DOST',  full: 'Department of Science & Technology', campus: 'Region VII', type: 'Government Agency' },
-  { id: 5, abbr: 'DICT',  full: 'Department of Information & Communications Technology', campus: 'Region VII', type: 'Government Agency' },
-  { id: 6, abbr: 'DTI',   full: 'Department of Trade & Industry', campus: 'Region VII', type: 'Government Agency' },
-  { id: 7, abbr: 'DepEd', full: 'Department of Education', campus: 'Region VII', type: 'Government Agency' },
+  { id: 1,  abbr: 'CIT',   full_name: 'Cebu Institute of Technology – University', campus: 'N. Bacalso Ave, Cebu City', type: 'Private University' },
+  { id: 2,  abbr: 'UP',    full_name: 'University of the Philippines Cebu', campus: 'Lahug, Cebu City', type: 'State University' },
+  { id: 3,  abbr: 'USC',   full_name: 'University of San Carlos', campus: 'Talamban & Downtown, Cebu City', type: 'Private University' },
+  { id: 4,  abbr: 'CTU',   full_name: 'Cebu Technological University', campus: 'Main Campus, Cebu City & Satellite Campuses', type: 'State University' },
+  { id: 5,  abbr: 'SU',    full_name: 'Silliman University', campus: 'Hibbard Ave, Dumaguete City, Negros Oriental', type: 'Private University' },
+  { id: 6,  abbr: 'BISU',  full_name: 'Bohol Island State University', campus: 'Tagbilaran Main Campus, Bohol', type: 'State University' },
+  { id: 7,  abbr: 'CNU',   full_name: 'Cebu Normal University', campus: 'Osmeña Blvd, Cebu City', type: 'State University' },
+  { id: 8,  abbr: 'DOST',  full_name: 'Department of Science & Technology', campus: 'Region VII, Cebu City', type: 'Government Agency' },
+  { id: 9,  abbr: 'DICT',  full_name: 'Department of Information & Communications Technology', campus: 'Region VII, Cebu City', type: 'Government Agency' },
+  { id: 10, abbr: 'DTI',   full_name: 'Department of Trade & Industry', campus: 'Region VII, Cebu City', type: 'Government Agency' },
+  { id: 11, abbr: 'DepEd', full_name: 'Department of Education', campus: 'Region VII, Cebu City', type: 'Government Agency' },
+  { id: 12, abbr: 'CHED',  full_name: 'Commission on Higher Education', campus: 'Region VII, Cebu City', type: 'Government Agency' },
 ];
 
 const membershipApplications = [];

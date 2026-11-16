@@ -65,13 +65,24 @@ router.get('/', async (req, res) => {
       }
 
       const sanitized = data.map(sanitizeMember);
-      // Merge any missing core Region VII members
-      const existingAbbrs = new Set(sanitized.map(m => m.abbr));
-      const completeList = [...sanitized];
+      const byAbbr = new Map();
+      for (const m of sanitized) {
+        if (m && m.abbr) byAbbr.set(m.abbr.toLowerCase(), m);
+      }
+      const completeList = [];
+      const usedAbbrs = new Set();
       for (const regMember of REGION7_MEMBERS) {
-        if (!existingAbbrs.has(regMember.abbr)) {
-          completeList.push(regMember);
-          existingAbbrs.add(regMember.abbr);
+        const key = regMember.abbr.toLowerCase();
+        const existing = byAbbr.get(key);
+        completeList.push(existing ? { ...regMember, ...existing, id: regMember.id } : regMember);
+        usedAbbrs.add(key);
+      }
+      let nextId = REGION7_MEMBERS.length + 1;
+      for (const m of sanitized) {
+        const key = (m.abbr || '').toLowerCase();
+        if (key && !usedAbbrs.has(key)) {
+          completeList.push({ ...m, id: nextId++ });
+          usedAbbrs.add(key);
         }
       }
       return res.json(completeList);
