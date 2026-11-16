@@ -121,14 +121,15 @@ export const HARIBON_KB = [
 **DASIG** stands for **Digital Alliance for Sustainable Innovation and Growth**. It is the premier regional academic and scientific consortium in **Central Visayas (Region VII)**, Philippines.
 
 ### 🌐 The Regional Consortium Network:
-The consortium unites **7 leading academic and government institutions**:
+The consortium unites **12 leading academic and government institutions** (7 Universities & 5 Regional Agencies):
 • **CIT-University** (Cebu City — Central Host Node & Computing Hub)
 • **UP Cebu** (Computing, IT & Environmental Innovation, Lahug & SRP)
 • **University of San Carlos (USC)** (Science, Engineering & Research Excellence, Cebu City)
-• **DOST Region VII** (Science, Technology & Research Grants-In-Aid)
-• **DICT Region VII** (Digital Transformation & ICT Bootcamps)
-• **DTI Region VII** (Regional Trade, MSME Commercialization & Tech Transfer)
-• **DepEd Region VII** (Basic Education & Educational Technology)
+• **Cebu Technological University (CTU)** (Multi-Campus State Technological University)
+• **Silliman University (SU)** (Marine & Environmental Sciences, Dumaguete City)
+• **Bohol Island State University (BISU)** (Agri-Tech & Eco-Innovation, Tagbilaran, Bohol)
+• **Cebu Normal University (CNU)** (Teacher Education & Health Sciences, Cebu City)
+• **DOST-7 · DICT-7 · DTI-7 · DepEd-7 · CHED-7** (Regional Government Agencies)
 
 ### 🎯 Core Objectives:
 1. **Collaborative Research:** Multi-HEI scientific research funded by DOST-7 Grants-In-Aid.
@@ -141,14 +142,9 @@ The consortium unites **7 leading academic and government institutions**:
 
 Ang **DASIG** nagpasabot og **Digital Alliance for Sustainable Innovation and Growth**. Kini ang nangunang rehiyonal nga konsorsyum sa mga unibersidad ug mga ahensya sa gobyerno dinhi sa **Central Visayas (Rehiyon VII)**.
 
-### 🌐 Ang 7 ka Kasaping Institusyon:
-• **CIT-University** (Cebu City — Central Host Node ug Engineering/IT Hub)
-• **UP Cebu** (Information Technology & Environmental Science)
-• **University of San Carlos (USC)** (Science & Engineering)
-• **DOST Region VII** (Pondo sa Siyensya & Research Grants)
-• **DICT Region VII** (Digital Transformation & Technical Bootcamps)
-• **DTI Region VII** (Patigayon & MSME Commercialization)
-• **DepEd Region VII** (Edukasyon & EdTech)
+### 🌐 Ang 12 ka Kasaping Institusyon:
+• **7 ka Unibersidad:** CIT-University (Central Host Node), UP Cebu, University of San Carlos (USC), CTU, Silliman University, BISU, ug CNU
+• **5 ka Ahensya sa Gobyerno:** DOST-7, DICT-7, DTI-7, DepEd-7, ug CHED-7
 
 ### 🎯 Katuyoan sa DASIG:
 1. **Panukiduki (Research):** Pagtinabangay sa mga unibersidad sa mga dagkong research projects uban sa DOST-7.
@@ -161,14 +157,9 @@ Ang **DASIG** nagpasabot og **Digital Alliance for Sustainable Innovation and Gr
 
 Ang **DASIG** ay nangangahulugang **Digital Alliance for Sustainable Innovation and Growth**. Ito ang nangungunang rehiyonal na konsorsyum ng mga unibersidad at ahensya ng pamahalaan sa **Central Visayas (Rehiyon VII)**.
 
-### 🌐 Ang 7 Kasaping Institusyon:
-• **CIT-University** (Cebu City — Central Host Node at Engineering/IT Hub)
-• **UP Cebu** (Information Technology & Environmental Science)
-• **University of San Carlos (USC)** (Science & Engineering)
-• **DOST Region VII** (Agham, Teknolohiya at Research Grants)
-• **DICT Region VII** (Digital Transformation at Technical Bootcamps)
-• **DTI Region VII** (Kalakalan at MSME Commercialization)
-• **DepEd Region VII** (Edukasyon at EdTech)
+### 🌐 Ang 12 Kasaping Institusyon:
+• **7 Unibersidad:** CIT-University (Central Host Node), UP Cebu, University of San Carlos (USC), CTU, Silliman University, BISU, at CNU
+• **5 Ahensya ng Pamahalaan:** DOST-7, DICT-7, DTI-7, DepEd-7, at CHED-7
 
 ### 🎯 Layunin ng DASIG:
 1. **Collaborative Research:** Pagsasama ng mga unibersidad para sa malalaking pananaliksik katuwang ang DOST-7.
@@ -182,29 +173,23 @@ Ang **DASIG** ay nangangahulugang **Digital Alliance for Sustainable Innovation 
     intent: 'member_institutions',
     keywords: [
       '/members', 'members', 'member institutions', 'consortium members', 'who are members', 'list of members', 'partner institutions',
-      'all members', 'universities in dasig', 'cit-u', 'upcebu', 'usc', 'san carlos', 'dost-7', 'dict-7', 'dti-7', 'deped-7',
+      'all members', 'universities in dasig',
       'kinsay mga miyembro', 'kinsay apil', 'mga unibersidad', 'sino ang mga miyembro', 'kasaping paaralan'
     ],
     navigate_to: '/members',
     followups: ['How do I join DASIG?', 'What events are coming up?', 'What funding is available?'],
-    reply_en: `🏛️ **DASIG Consortium Member Institutions:**
+    reply_en: `🏛️ **DASIG Consortium Member Institutions (12 Region VII Partners):**
 
-The consortium comprises 7 premier higher education institutions and regional government agencies:
+The consortium unites **7 Higher Education Institutions** and **5 Regional Government Agencies**:
 
 1. **CIT-University (Cebu City)** — *Central Host Node & Engineering Hub*
-   Leads portal technical infrastructure, AI engineering, and inter-HEI technology transfer.
-2. **UP Cebu (Lahug, Cebu City)** — *Computing, IT & Environmental Innovation Node*
-   Leads computing research, environmental informatics, climate modeling, and data science.
+2. **UP Cebu (Lahug & SRP, Cebu City)** — *Computing, IT & Environmental Innovation Node*
 3. **University of San Carlos (Cebu City)** — *Science, Engineering & Research Excellence Node*
-   Leads natural sciences, engineering, biotechnology, institutional ethics, and peer-reviewed publishing.
-4. **DOST Region VII** — *Science & Research Funding Agency*
-   Provides Grants-In-Aid (GIA), research instrumentation, and laboratory access.
-5. **DICT Region VII** — *Digital Transformation Agency*
-   Delivers regional developer bootcamps, cybersecurity frameworks, and startup incubation.
-6. **DTI Region VII** — *Trade & Enterprise Node*
-   Facilitates intellectual property commercialization and regional MSME linkages.
-7. **DepEd Region VII** — *Educational Leadership Node*
-   Oversees basic education STEM pipelines and K-12 learning technology integration.
+4. **Cebu Technological University (CTU)** — *Multi-Campus State Technological University*
+5. **Silliman University (Dumaguete City)** — *Marine & Environmental Sciences Node*
+6. **Bohol Island State University (BISU, Bohol)** — *Agri-Tech & Sustainable Island Innovation Node*
+7. **Cebu Normal University (CNU, Cebu City)** — *Teacher Education & Public Health Node*
+8. **Regional Agencies:** **DOST-7 · DICT-7 · DTI-7 · DepEd-7 · CHED-7**
 
 👉 *View detailed profiles and representatives in the **[Members Directory](/members)**!*`,
 
@@ -659,6 +644,54 @@ export function solveClientQuery(query, history = [], user = null) {
       suggestions: [],
       language: lang
     };
+  }
+
+  // 1b. Specific Institution Dossier Queries (All 12 Region VII Partners)
+  const instMap = [
+    {
+      match: /\b(cit|cit-u|cebu institute of technology|host node)\b/i,
+      reply: `🏛️ **Cebu Institute of Technology – University (CIT-U):**\n\n**CIT-University** is a premier autonomous higher education institution in Cebu City and serves as the **Central Host Node** of the DASIG Consortium.\n\n• **Core Strengths:** Engineering, Computer Science, Information Technology, and Applied Artificial Intelligence.\n• **Consortium Role:** Manages the central digital portal infrastructure and spearheads regional software and technology innovation across Region VII.\n• **Website:** [cit.edu](https://cit.edu) · **Location:** N. Bacalso Ave, Cebu City.`
+    },
+    {
+      match: /\b(up cebu|university of the philippines cebu|upc|upv)\b/i,
+      reply: `🎓 **University of the Philippines Cebu (UP Cebu):**\n\n**UP Cebu** is the premier constituent university of the UP System in Central Visayas (Region VII), operating its Lahug Main Campus and SRP Innovation Campus in Cebu City.\n\n• **Core Strengths:** Computer Science, Data Science, Environmental Informatics, Product Design, and Management.\n• **Consortium Role:** Leads research in applied computing, environmental modeling, open data policies, and digital innovation.\n• **Website:** [upcebu.edu.ph](https://www.upcebu.edu.ph) · **Location:** Gorordo Ave, Lahug, Cebu City.`
+    },
+    {
+      match: /\b(usc|san carlos|university of san carlos)\b/i,
+      reply: `🏛️ **University of San Carlos (USC):**\n\nFounded in 1595 in Cebu City, the **University of San Carlos (USC)** is a premier autonomous Catholic research university in Central Visayas.\n\n• **Core Strengths:** Natural Sciences, Engineering, Water Resources, Biodiversity, Law, and Commerce.\n• **Consortium Role:** Anchors advanced laboratory research, scientific peer reviews, biotechnology initiatives, and governance frameworks.\n• **Website:** [usc.edu.ph](https://www.usc.edu.ph) · **Campuses:** Talamban & Downtown, Cebu City.`
+    },
+    {
+      match: /\b(ctu|cebu technological)\b/i,
+      reply: `⚙️ **Cebu Technological University (CTU):**\n\n**Cebu Technological University (CTU)** is the premier multi-campus state technological university in Region VII.\n\n• **Core Strengths:** Industrial Engineering, Mechatronics, ICT, Automated Agriculture, and Fisheries Technology.\n• **Consortium Role:** Drives applied technological innovation, community extension, and multi-campus technical training across Cebu province.\n• **Website:** [ctu.edu.ph](https://www.ctu.edu.ph) · **Location:** M.J. Cuenco Ave, Cebu City & Satellite Campuses.`
+    },
+    {
+      match: /\b(silliman|\bsu\b)\b/i,
+      reply: `🌊 **Silliman University (SU):**\n\nFounded in 1901 in Dumaguete City, Negros Oriental, **Silliman University** is a globally recognized private research university in Central Visayas.\n\n• **Core Strengths:** Marine & Environmental Sciences, Health Sciences, Computing, and Humanities.\n• **Consortium Role:** Leads coastal biodiversity research, marine sanctuary conservation, and academic exchange in Negros Oriental.\n• **Website:** [su.edu.ph](https://su.edu.ph) · **Location:** Hibbard Ave, Dumaguete City, Negros Oriental.`
+    },
+    {
+      match: /\b(bisu|bohol island)\b/i,
+      reply: `🏝️ **Bohol Island State University (BISU):**\n\n**Bohol Island State University (BISU)** is the premier state university of Bohol province operating multiple campuses across the island.\n\n• **Core Strengths:** Agricultural Technology, Renewable Energy, Eco-Tourism, Marine Fisheries, and Engineering.\n• **Consortium Role:** Anchors sustainable island innovation, agri-aquaculture R&D, and regional academic programs in Bohol.\n• **Website:** [bisu.edu.ph](https://bisu.edu.ph) · **Location:** Tagbilaran City Main Campus, Bohol.`
+    },
+    {
+      match: /\b(cnu|cebu normal)\b/i,
+      reply: `📚 **Cebu Normal University (CNU):**\n\nEstablished in 1902, **Cebu Normal University (CNU)** is a designated CHED Center of Excellence in Teacher Education and Nursing in Central Visayas.\n\n• **Core Strengths:** Teacher Education, Pedagogical Innovation, Public Health, Nursing, and Social Sciences.\n• **Consortium Role:** Leads faculty pedagogy, educational policy research, and healthcare training modules across Region VII.\n• **Website:** [cnu.edu.ph](https://cnu.edu.ph) · **Location:** Osmeña Blvd, Cebu City.`
+    },
+    {
+      match: /\b(ched|commission on higher education)\b/i,
+      reply: `🏛️ **CHED Region VII — Higher Education Governance Node:**\n\n**CHED Region VII** oversees higher education policy alignment, quality assurance, Centers of Excellence accreditation, and inter-university research standards across Central Visayas.`
+    }
+  ];
+  for (const inst of instMap) {
+    if (inst.match.test(q)) {
+      return {
+        reply: inst.reply,
+        intent: 'member_institutions',
+        navigate_to: '/members',
+        followups: ['Who are all 12 member institutions?', 'How do I join DASIG?', 'What events are coming up?'],
+        suggestions: [],
+        language: lang
+      };
+    }
   }
 
   // 2. High-Accuracy Match against Knowledge Base

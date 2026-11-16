@@ -178,7 +178,9 @@ function matchIntent(kb, text) {
 // intent matched; used to choose between "here is what I can help with" and
 // the out-of-scope notice (BR-CB-04).
 const DOMAIN = new Set(['dasig', 'consortium', 'konsorsyum', 'portal', 'haribon', 'region', 'rehiyon', 'dost',
-  'dict', 'dti', 'deped', 'cit', 'citu', 'upv', 'usa', 'member', 'miyembro', 'membership', 'event', 'training',
+  'dict', 'dti', 'deped', 'ched', 'cit', 'citu', 'up', 'upc', 'upv', 'usc', 'ctu', 'su', 'silliman', 'bisu', 'cnu',
+  'usa', 'cebu', 'bohol', 'dumaguete', 'visayas', 'institution', 'university', 'agency',
+  'member', 'miyembro', 'membership', 'event', 'training',
   'grant', 'funding', 'scholarship', 'policy', 'partner', 'partnership', 'account', 'login', 'register',
   'password', 'tier', 'certificate', 'program', 'programs', 'news', 'announcement']);
 function isDomainMessage(text) {

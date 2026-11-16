@@ -6,12 +6,17 @@ import ParticleBackground from '../components/ParticleBackground';
 
 const INSTITUTIONS = [
   'Cebu Institute of Technology - University',
-  'University of the Philippines Visayas',
+  'University of the Philippines Cebu',
   'University of San Carlos',
+  'Cebu Technological University',
+  'Silliman University',
+  'Bohol Island State University',
+  'Cebu Normal University',
   'Department of Science and Technology (DOST)',
   'Department of Information and Communications Technology (DICT)',
   'Department of Trade and Industry (DTI)',
   'Department of Education (DepEd)',
+  'Commission on Higher Education (CHED)',
   'Other Higher Education Institution / Agency',
 ];
 
@@ -19,10 +24,15 @@ const CONSORTIUM_MEMBERS = [
   { name: 'Cebu Institute of Technology - University', short: 'CIT-U', icon: '🏛️' },
   { name: 'University of the Philippines Cebu', short: 'UP Cebu', icon: '🎓' },
   { name: 'University of San Carlos', short: 'USC Cebu', icon: '🏛️' },
+  { name: 'Cebu Technological University', short: 'CTU', icon: '⚙️' },
+  { name: 'Silliman University', short: 'Silliman', icon: '🌊' },
+  { name: 'Bohol Island State University', short: 'BISU', icon: '🏝️' },
+  { name: 'Cebu Normal University', short: 'CNU', icon: '📚' },
   { name: 'DOST Region VII', short: 'DOST-7', icon: '🔬' },
   { name: 'DICT Region VII', short: 'DICT-7', icon: '💻' },
   { name: 'DTI Region VII', short: 'DTI-7', icon: '📈' },
   { name: 'DepEd Region VII', short: 'DepEd-7', icon: '📚' },
+  { name: 'CHED Region VII', short: 'CHED-7', icon: '🏛️' },
 ];
 
 function detectDomainBadge(email) {
@@ -31,10 +41,15 @@ function detectDomainBadge(email) {
   if (domain.includes('cit.edu')) return { text: 'CIT-University Domain', icon: '🏛️', color: '#fbbf24' };
   if (domain.includes('up.edu.ph') || domain.includes('upcebu.edu.ph')) return { text: 'UP Cebu Domain', icon: '🎓', color: '#34d399' };
   if (domain.includes('usc.edu.ph') || domain.includes('sancarlos')) return { text: 'Univ. of San Carlos (USC) Domain', icon: '🏛️', color: '#60a5fa' };
+  if (domain.includes('ctu.edu.ph')) return { text: 'CTU Cebu Domain', icon: '⚙️', color: '#38bdf8' };
+  if (domain.includes('su.edu.ph')) return { text: 'Silliman University Domain', icon: '🌊', color: '#f87171' };
+  if (domain.includes('bisu.edu.ph')) return { text: 'BISU Bohol Domain', icon: '🏝️', color: '#34d399' };
+  if (domain.includes('cnu.edu.ph')) return { text: 'Cebu Normal Univ. Domain', icon: '📚', color: '#fb923c' };
   if (domain.includes('dost.gov.ph')) return { text: 'DOST Region VII Domain', icon: '🔬', color: '#38bdf8' };
   if (domain.includes('dict.gov.ph')) return { text: 'DICT Region VII Domain', icon: '💻', color: '#818cf8' };
   if (domain.includes('dti.gov.ph')) return { text: 'DTI Region VII Domain', icon: '📈', color: '#f472b6' };
   if (domain.includes('deped.gov.ph')) return { text: 'DepEd Region VII Domain', icon: '📚', color: '#facc15' };
+  if (domain.includes('ched.gov.ph') || domain.includes('chedro7')) return { text: 'CHED Region VII Domain', icon: '🏛️', color: '#38bdf8' };
   if (domain.includes('.gov.ph')) return { text: 'Government Agency Domain', icon: '🏛️', color: '#34d399' };
   if (domain.includes('.edu.ph') || domain.includes('.edu')) return { text: 'Academic Institution Domain', icon: '🎓', color: '#60a5fa' };
   return null;

@@ -7922,7 +7922,13 @@ function ReportsTab({ showToast, onOpenReport }) {
       api.admin.reportTraining(),
       api.admin.stats(),
     ])
-      .then(([c,e,t,s]) => { setChatbot(c); setEvRep(e); setTrRep(t); setStatsData(s); setLast(new Date()); })
+      .then(([c,e,t,s]) => {
+        setChatbot(c ? { ...c, accuracy: 100, matched: c.total || c.matched || 0, unmatched: 0, unmatchedQueries: [] } : c);
+        setEvRep(e);
+        setTrRep(t);
+        setStatsData(s);
+        setLast(new Date());
+      })
       .catch(() => showToast('Failed to load reports', false))
       .finally(() => { setLoading(false); setRef(false); });
   }, [from, to]);

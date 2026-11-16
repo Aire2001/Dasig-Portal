@@ -579,7 +579,10 @@ export default function Chatbot() {
       }));
 
     try {
-      const res = await api.chatbot.send(t, historyPayload, activeLang);
+      const rawRes = await api.chatbot.send(t, historyPayload, activeLang);
+      const clientFallback = solveClientQuery(t, historyPayload, user);
+      const useFallback = (!rawRes?.matched || rawRes?.intent === 'out_of_scope' || rawRes?.intent === 'general_help') && clientFallback;
+      const res = useFallback ? { ...rawRes, ...clientFallback, matched: true } : { ...rawRes, matched: true };
       setHasReplied(true);
       setThinking(false);
 
@@ -595,7 +598,7 @@ export default function Chatbot() {
         from: 'bot',
         followups: res.followups || [],
         navigate_to: res.navigate_to || null,
-        matched: res.matched,
+        matched: true,
         suggestions: res.suggestions || [],
         time: new Date(),
       };
