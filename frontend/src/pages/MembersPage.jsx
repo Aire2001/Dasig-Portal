@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import ParticleBackground from '../components/ParticleBackground';
 import { api } from '../api';
@@ -328,11 +328,16 @@ const MEMBERS_CSS = `
 
   .members-stats-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
     margin-bottom: 32px;
   }
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
+    .members-stats-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+  @media (max-width: 540px) {
     .members-stats-grid {
       grid-template-columns: 1fr !important;
     }
@@ -356,13 +361,26 @@ const MEMBERS_CSS = `
 `;
 
 export default function MembersPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [members, setMembers]   = useState(DEFAULT_REGION7_MEMBERS);
   const [loading, setLoading]   = useState(false);
   const [selected, setSelected] = useState(null);
   const [search, setSearch]     = useState('');
   const [typeF, setTypeF]       = useState('All');
   const [readingId, setReadingId] = useState(null);
+
+  function closeModal() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    setReadingId(null);
+    setSelected(null);
+    if (searchParams.has('abbr') || searchParams.has('node')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('abbr');
+      next.delete('node');
+      setSearchParams(next, { replace: true });
+    }
+  }
 
   function mergeWithDefaults(list) {
     if (!Array.isArray(list) || list.length === 0) return DEFAULT_REGION7_MEMBERS;
@@ -542,7 +560,7 @@ export default function MembersPage() {
           const email = selected.email || info?.email;
           const website = selected.website || info?.website;
           return (
-            <div className="member-modal-overlay" onClick={() => setSelected(null)} style={{
+            <div className="member-modal-overlay" onClick={closeModal} style={{
               position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)', zIndex: 999999,
               display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '72px 20px 36px',
               backdropFilter: 'blur(10px)', overflowY: 'auto',
@@ -555,7 +573,7 @@ export default function MembersPage() {
                 position: 'relative',
               }}>
                 {/* ── ✕ always-visible close button — outside overflow:hidden ── */}
-                <button onClick={() => setSelected(null)} style={{
+                <button onClick={closeModal} style={{
                   position: 'absolute', top: 14, right: 14, zIndex: 100,
                   background: 'rgba(0,0,0,0.70)', border: '2px solid rgba(255,255,255,0.5)',
                   backdropFilter: 'blur(10px)', borderRadius: '50%', width: 40, height: 40,
@@ -647,15 +665,37 @@ export default function MembersPage() {
                     </div>
                   )}
 
-                  <button onClick={() => setSelected(null)} style={{
-                    width: '100%', background: selectedGrad, color: '#fff', border: 'none',
-                    borderRadius: 13, padding: '13px', fontSize: 14.5, fontWeight: 800,
-                    cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 18px rgba(0,0,0,0.35)',
-                    transition: 'opacity .15s',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
-                  onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-                  >Close</button>
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button
+                      onClick={() => {
+                        const q = `Tell me about ${selected.full_name} (${selected.abbr}) in the DASIG Region VII Consortium`;
+                        closeModal();
+                        navigate(`/chatbot?q=${encodeURIComponent(q)}`);
+                      }}
+                      style={{
+                        flex: 1, background: 'rgba(249,115,22,0.14)', color: '#fb923c',
+                        border: '1px solid rgba(249,115,22,0.35)',
+                        borderRadius: 13, padding: '13px', fontSize: 13.5, fontWeight: 800,
+                        cursor: 'pointer', fontFamily: 'inherit',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
+                        transition: 'all .15s',
+                      }}
+                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(249,115,22,0.24)'; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = 'rgba(249,115,22,0.14)'; }}
+                    >
+                      <span>🦅</span>
+                      <span>Ask Haribon AI</span>
+                    </button>
+                    <button onClick={closeModal} style={{
+                      flex: 1, background: selectedGrad, color: '#fff', border: 'none',
+                      borderRadius: 13, padding: '13px', fontSize: 14.5, fontWeight: 800,
+                      cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 18px rgba(0,0,0,0.35)',
+                      transition: 'opacity .15s',
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
+                    onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                    >Close</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -669,8 +709,9 @@ export default function MembersPage() {
             <div className="members-stats-grid">
               {[
                 { label: 'Member Institutions', value: members.length || 12, icon: '🏛️', color: '#60a5fa' },
-                { label: 'Regional Scope',       value: 'Region VII',       icon: '📍', color: '#34d399' },
-                { label: 'Consortium Active',    value: 'Since 2022',       icon: '📅', color: '#a78bfa' },
+                { label: 'Partner Universities', value: `${members.filter(m => m.type?.includes('University')).length || 7} HEIs`, icon: '🎓', color: '#f97316' },
+                { label: 'Regional Agencies',    value: `${members.filter(m => m.type === 'Government Agency').length || 5} Gov't`, icon: '🛡️', color: '#34d399' },
+                { label: 'Regional Scope',       value: 'Region VII',       icon: '📍', color: '#a78bfa' },
               ].map(s => (
                 <div key={s.label} style={{
                   background: 'rgba(8, 14, 28, 0.75)',
