@@ -2996,13 +2996,6 @@ function CalendarTab({ user }) {
   const allCategories = Array.from(new Set(calItems.map(it => it.category))).filter(Boolean).sort();
 
   // Date picker: jump FullCalendar to selected month/year
-  function jumpToDate(year, month) {
-    // Month selected → switch to day view
-    setPickerYear(year);
-    setPickerMonth(month);
-    setPickerView('day');
-  }
-
   function jumpToMonthYear(year, month) {
     setPickerYear(year);
     setPickerMonth(month);
@@ -3031,18 +3024,6 @@ function CalendarTab({ user }) {
       }
     }
   }, [events.length]);
-
-  function jumpToDay(day) {
-    const calApi = calendarRef.current?.getApi();
-    if (calApi) {
-      const target = new Date(pickerYear, pickerMonth, day);
-      calApi.gotoDate(target);
-      // Switch to day view in FullCalendar so the selected day is focused
-      calApi.changeView('timeGridDay', target);
-    }
-    setDatePickerOpen(false);
-    setPickerView('month');
-  }
 
   function jumpToToday() {
     const calApi = calendarRef.current?.getApi();
@@ -3274,6 +3255,21 @@ function CalendarTab({ user }) {
 
           {/* Center/Right: Quick Month Jump Pills */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <button
+              onClick={jumpToToday}
+              title="Jump to current date"
+              style={{
+                background: 'rgba(255,255,255,0.06)',
+                color: 'rgba(255,255,255,0.85)',
+                border: '1px solid rgba(255,255,255,0.12)',
+                borderRadius: 9, padding: '6px 12px', fontSize: 12, fontWeight: 700,
+                cursor: 'pointer', fontFamily: 'inherit', transition: 'all .14s',
+                display: 'flex', alignItems: 'center', gap: 5
+              }}
+            >
+              <span>⚡</span>
+              <span>Today</span>
+            </button>
             {[
               { m: 8,  y: 2026, label: '🗓️ Sep 2026' },
               { m: 9,  y: 2026, label: '🗓️ Oct 2026' },
