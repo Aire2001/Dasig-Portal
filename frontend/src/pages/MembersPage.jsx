@@ -357,16 +357,30 @@ const MEMBERS_CSS = `
 
 export default function MembersPage() {
   const [searchParams] = useSearchParams();
-  const [members, setMembers]   = useState([]);
+  const [members, setMembers]   = useState(DEFAULT_REGION7_MEMBERS);
   const [loading, setLoading]   = useState(true);
   const [selected, setSelected] = useState(null);
   const [search, setSearch]     = useState('');
   const [typeF, setTypeF]       = useState('All');
   const [readingId, setReadingId] = useState(null);
 
+  function mergeWithDefaults(list) {
+    if (!Array.isArray(list) || list.length === 0) return DEFAULT_REGION7_MEMBERS;
+    const sanitized = list.map(sanitizeMember);
+    const seen = new Set(sanitized.map(m => (m.abbr || '').toLowerCase()));
+    const merged = [...sanitized];
+    for (const def of DEFAULT_REGION7_MEMBERS) {
+      if (!seen.has(def.abbr.toLowerCase())) {
+        merged.push(def);
+        seen.add(def.abbr.toLowerCase());
+      }
+    }
+    return merged;
+  }
+
   // Auto-open member dossier modal or filter when navigated with ?abbr=... or ?search=...
   useEffect(() => {
-    const targetAbbr = searchParams.get('abbr');
+    const targetAbbr = searchParams.get('abbr') || searchParams.get('node');
     const targetSearch = searchParams.get('search');
     if (targetAbbr && members.length > 0) {
       const cleanAbbr = targetAbbr.replace(/[-_\s].*/, '').toLowerCase();
@@ -385,12 +399,7 @@ export default function MembersPage() {
   useEffect(() => {
     api.members.list()
       .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          const sanitized = data.map(sanitizeMember);
-          setMembers(sanitized);
-        } else {
-          setMembers(DEFAULT_REGION7_MEMBERS);
-        }
+        setMembers(mergeWithDefaults(data));
       })
       .catch(() => setMembers(DEFAULT_REGION7_MEMBERS))
       .finally(() => setLoading(false));
@@ -647,7 +656,7 @@ export default function MembersPage() {
             {/* Stats bar */}
             <div className="members-stats-grid">
               {[
-                { label: 'Member Institutions', value: members.length || 6, icon: '🏛️', color: '#60a5fa' },
+                { label: 'Member Institutions', value: members.length || 12, icon: '🏛️', color: '#60a5fa' },
                 { label: 'Regional Scope',       value: 'Region VII',       icon: '📍', color: '#34d399' },
                 { label: 'Consortium Active',    value: 'Since 2022',       icon: '📅', color: '#a78bfa' },
               ].map(s => (
@@ -706,7 +715,7 @@ export default function MembersPage() {
                   {[
                     { icon: '🎯', label: 'Mission', text: 'Collaborative research and governance innovation for Region VII institutions.' },
                     { icon: '🌐', label: 'Coverage', text: 'Central Visayas (Region VII) — Cebu, Bohol, Negros Oriental, and Siquijor.' },
-                    { icon: '📅', label: 'Founded', text: 'Established 2022 with six founding member institutions.' },
+                    { icon: '📅', label: 'Founded', text: 'Established 2022 with 12 active member institutions & regional agencies.' },
                     { icon: '🔐', label: 'Platform', text: 'Secure role-based portal: Guest, Member, and Admin access levels.' },
                   ].map(item => (
                     <div key={item.label} style={{
@@ -784,7 +793,7 @@ export default function MembersPage() {
                   <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', fontSize: 13 }}>✕</button>
                 )}
                 <button
-                  onClick={() => { setLoading(true); api.members.list().then(data => setMembers(Array.isArray(data) && data.length ? data.map(sanitizeMember) : DEFAULT_REGION7_MEMBERS)).catch(() => setMembers(DEFAULT_REGION7_MEMBERS)).finally(() => setLoading(false)); }}
+                  onClick={() => { setLoading(true); api.members.list().then(data => setMembers(mergeWithDefaults(data))).catch(() => setMembers(DEFAULT_REGION7_MEMBERS)).finally(() => setLoading(false)); }}
                   title="Refresh member list"
                   style={{
                     background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)',

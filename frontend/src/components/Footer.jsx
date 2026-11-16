@@ -122,7 +122,7 @@ export default function Footer() {
               </div>
               <p style={{ color:'rgba(255,255,255,0.38)', fontSize:12.5, lineHeight:1.75, margin:'10px 0 18px' }}>
                 Digital Alliance for Sustainable Innovation and Growth — Central Visayas, Region VII.
-                Connecting 7 partner institutions and government agencies for a smarter, more coordinated region.
+                Connecting 12 partner institutions (7 HEIs &amp; 5 government agencies) for a smarter, more coordinated region.
               </p>
 
               {/* Social icons */}
@@ -151,6 +151,7 @@ export default function Footer() {
               {MEMBER_LINKS.map(({ label, url }) => (
                 <a key={label} className="footer-link" href={url} target="_blank" rel="noreferrer">{label}</a>
               ))}
+              <span className="footer-link" style={{ color:'#fb923c', fontWeight:700 }} onClick={() => navigate('/members')}>All 12 Institutions →</span>
             </div>
 
             {/* Col 4 — Support */}
