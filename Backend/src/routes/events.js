@@ -40,8 +40,29 @@ router.get('/:id', async (req, res) => {
 
 // Today's date in the Philippines (YYYY-MM-DD), used for date and deadline rules
 const phToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+// Event dates are stored either as ISO dates (2026-12-12) or as text ("Sep 28, 2026", "Sep 18–20, 2026",
+// "Sep 30 – Oct 2, 2026"). eventDays() turns both into { start, end } as YYYY-MM-DD so they compare correctly.
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const ymd = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const eventDays = (raw) => {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) { const d = `${iso[1]}-${iso[2]}-${iso[3]}`; return { start: d, end: d }; }
+  const t = s.match(/([A-Za-z]{3,})\.?\s+(\d{1,2})(?:\s*[–—-]\s*(?:([A-Za-z]{3,})\.?\s+)?(\d{1,2}))?,?\s+(\d{4})/);
+  if (t) {
+    const m1 = MONTHS[t[1].slice(0, 3).toLowerCase()];
+    const m2 = t[3] ? MONTHS[t[3].slice(0, 3).toLowerCase()] : m1;
+    if (m1 && m2) return { start: ymd(t[5], m1, t[2]), end: ymd(t[5], m2, t[4] || t[2]) };
+  }
+  return null;
+};
 const badCapacity = (t) => !Number.isInteger(Number(t)) || Number(t) < 1;
-const badDeadline = (deadline, date) => deadline && date && String(deadline) > String(date);
+// A deadline may not fall after the first day of the event
+const badDeadline = (deadline, date) => {
+  const dl = eventDays(deadline), ev = eventDays(date);
+  return Boolean(dl && ev && dl.end > ev.start);
+};
 
 // POST /api/events — create (ADMIN only)
 router.post('/', verifyToken, requireRole('ADMIN'), async (req, res) => {
@@ -105,10 +126,12 @@ router.post('/:id/register', verifyToken, async (req, res) => {
 
   // BR: no registration for past events or after the registration deadline
   const today = phToday();
-  if (ev.date && String(ev.date).slice(0, 10) < today) {
+  const days = eventDays(ev.date);
+  if (days && days.end < today) {
     return res.status(400).json({ error: 'This event has already taken place' });
   }
-  if (ev.registration_deadline && String(ev.registration_deadline).slice(0, 10) < today) {
+  const deadline = eventDays(ev.registration_deadline);
+  if (deadline && deadline.end < today) {
     return res.status(400).json({ error: 'Registration for this event has closed' });
   }
 
