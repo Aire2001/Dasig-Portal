@@ -242,7 +242,7 @@ const modules = [
   {
     title: 'Training Programs',
     tag: 'Professional Dev',
-    desc: 'Accredited technical bootcamps and executive leadership development programs.',
+    desc: 'Technical bootcamps and leadership development programs.',
     icon: '🎓',
     color: '#f97316',
     gradient: 'linear-gradient(135deg, #ea580c, #c2410c)',
@@ -260,7 +260,7 @@ const modules = [
   {
     title: 'Member Directory',
     tag: 'Region VII',
-    desc: 'Browse all Region VII consortium state universities, agencies, and regional campuses.',
+    desc: 'Browse the Region VII consortium\'s member universities and agencies.',
     icon: '🏛️',
     color: '#a855f7',
     gradient: 'linear-gradient(135deg, #9333ea, #6b21a8)',
@@ -590,13 +590,13 @@ function AdminHomePage({ navigate, user }) {
   }, []);
 
   const consortiumNodes = [
-    { name: 'Cebu Inst. of Technology - University', code: 'CIT-U', role: 'Central Host Node', status: 'Online · Host', ping: '12ms', color: '#f97316' },
-    { name: 'University of the Philippines Cebu', code: 'UP Cebu', role: 'Data Science & Research', status: 'Online · Node', ping: '18ms', color: '#8b5cf6' },
-    { name: 'University of San Carlos', code: 'USC', role: 'Applied Physics & STEM', status: 'Online · Node', ping: '24ms', color: '#0ea5e9' },
-    { name: 'DOST Region VII Regional Office', code: 'DOST-VII', role: 'Government Research', status: 'Connected', ping: '31ms', color: '#10b981' },
-    { name: 'DICT Region VII Cluster', code: 'DICT-VII', role: 'ICT Infrastructure', status: 'Connected', ping: '16ms', color: '#06b6d4' },
-    { name: 'DTI Region VII Innovation', code: 'DTI-VII', role: 'Enterprise & MSME', status: 'Connected', ping: '27ms', color: '#f59e0b' },
-    { name: 'DepEd Region VII Regional', code: 'DepEd-VII', role: 'K-12 Pipeline', status: 'Connected', ping: '22ms', color: '#f43f5e' },
+    { name: 'Cebu Inst. of Technology - University', code: 'CIT-U', role: 'Central Host Node', status: 'Host institution', ping: 'Host', color: '#f97316' },
+    { name: 'University of the Philippines Cebu', code: 'UP Cebu', role: 'Data Science & Research', status: 'Member university', ping: 'University', color: '#8b5cf6' },
+    { name: 'University of San Carlos', code: 'USC', role: 'Applied Physics & STEM', status: 'Member university', ping: 'University', color: '#0ea5e9' },
+    { name: 'DOST Region VII Regional Office', code: 'DOST-VII', role: 'Government Research', status: 'Member agency', ping: 'Agency', color: '#10b981' },
+    { name: 'DICT Region VII Cluster', code: 'DICT-VII', role: 'ICT Infrastructure', status: 'Member agency', ping: 'Agency', color: '#06b6d4' },
+    { name: 'DTI Region VII Innovation', code: 'DTI-VII', role: 'Enterprise & MSME', status: 'Member agency', ping: 'Agency', color: '#f59e0b' },
+    { name: 'DepEd Region VII Regional', code: 'DepEd-VII', role: 'K-12 Pipeline', status: 'Member agency', ping: 'Agency', color: '#f43f5e' },
   ];
 
   return (
@@ -1110,13 +1110,13 @@ function AdminHomePage({ navigate, user }) {
                 fontSize: 11, color: '#34d399', background: 'rgba(16,185,129,0.12)',
                 border: '1px solid rgba(16,185,129,0.3)', borderRadius: 7, padding: '3px 10px', fontWeight: 800
               }}>
-                ● 7 Nodes Connected
+                ● 7 Member Institutions
               </span>
               <span style={{
                 fontSize: 11, color: '#38bdf8', background: 'rgba(14,165,233,0.12)',
                 border: '1px solid rgba(14,165,233,0.3)', borderRadius: 7, padding: '3px 10px', fontWeight: 800
               }}>
-                🔒 Strict TLS 1.3
+                🔒 HTTPS · JWT
               </span>
             </div>
           </div>
@@ -1238,13 +1238,13 @@ export default function HomePage() {
   if (user?.role === 'ADMIN') return <AdminHomePage navigate={navigate} user={user} />;
 
   const consortiumPartners = [
-    { name: 'CIT-University', role: 'Central Host Node', code: 'CIT-U', ping: '12ms', color: '#f97316' },
-    { name: 'University of the Philippines Cebu', role: 'Data Science Node', code: 'UP Cebu', ping: '18ms', color: '#8b5cf6' },
-    { name: 'University of San Carlos', role: 'STEM & Physics Node', code: 'USC', ping: '24ms', color: '#0ea5e9' },
-    { name: 'DOST Region VII', role: 'Science & Tech Partner', code: 'DOST-7', ping: '31ms', color: '#10b981' },
-    { name: 'DICT Region VII', role: 'ICT Infrastructure Node', code: 'DICT-7', ping: '16ms', color: '#06b6d4' },
-    { name: 'DTI Region VII', role: 'MSME & Innovation Hub', code: 'DTI-7', ping: '27ms', color: '#f59e0b' },
-    { name: 'DepEd Region VII', role: 'Basic Education Node', code: 'DepEd-7', ping: '22ms', color: '#f43f5e' },
+    { name: 'CIT-University', role: 'Central Host Node', code: 'CIT-U', ping: 'Host', color: '#f97316' },
+    { name: 'University of the Philippines Cebu', role: 'Data Science Node', code: 'UP Cebu', ping: 'University', color: '#8b5cf6' },
+    { name: 'University of San Carlos', role: 'STEM & Physics Node', code: 'USC', ping: 'University', color: '#0ea5e9' },
+    { name: 'DOST Region VII', role: 'Science & Tech Partner', code: 'DOST-7', ping: 'Agency', color: '#10b981' },
+    { name: 'DICT Region VII', role: 'ICT Infrastructure Node', code: 'DICT-7', ping: 'Agency', color: '#06b6d4' },
+    { name: 'DTI Region VII', role: 'MSME & Innovation Hub', code: 'DTI-7', ping: 'Agency', color: '#f59e0b' },
+    { name: 'DepEd Region VII', role: 'Basic Education Node', code: 'DepEd-7', ping: 'Agency', color: '#f43f5e' },
   ];
 
   const userInitials = (user?.name || user?.email || 'M')
@@ -1388,7 +1388,7 @@ export default function HomePage() {
                     }}>Academe &amp; Research</span>
                   </h1>
                   <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: 14.5, lineHeight: 1.65, marginBottom: 22, maxWidth: 540 }}>
-                    Welcome back, <strong style={{ color: '#fff' }}>{user?.name || 'Academic Member'}</strong>. Direct institutional access to 7 member state universities and agencies, certified faculty development bootcamps, DOST research funding calls, and Haribon AI intelligence.
+                    Welcome back, <strong style={{ color: '#fff' }}>{user?.name || 'Academic Member'}</strong>. Direct access to member universities and agencies, faculty development trainings, research funding calls, and the Haribon AI assistant.
                   </p>
                 </>
               ) : (
@@ -1452,7 +1452,7 @@ export default function HomePage() {
                       onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; e.currentTarget.style.color = '#fff'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
                     >
-                      <span>🏛️ Member HEIs</span>
+                      <span>🏛️ Member Institutions</span>
                     </button>
                   </>
                 ) : (
@@ -1485,7 +1485,7 @@ export default function HomePage() {
                       onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)'; }}
                     >
-                      <span>🏛️ View Member HEIs</span>
+                      <span>🏛️ View Member Institutions</span>
                     </button>
                   </>
                 )}
@@ -1497,9 +1497,9 @@ export default function HomePage() {
                 borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 18,
               }}>
                 {[
-                  { v: String(stats.members), l: 'Member HEIs', icon: '🏛️', sub: 'Region VII', color: '#f97316', route: '/members' },
+                  { v: String(stats.members), l: 'Members', icon: '🏛️', sub: 'Region VII', color: '#f97316', route: '/members' },
                   { v: String(stats.events), l: 'Summits', icon: '📅', sub: '560 Seats', color: '#8b5cf6', route: '/programs?tab=events' },
-                  { v: String(stats.trainings), l: 'Bootcamps', icon: '🎓', sub: 'Accredited', color: '#10b981', route: '/programs?tab=training' },
+                  { v: String(stats.trainings), l: 'Bootcamps', icon: '🎓', sub: 'Programs', color: '#10b981', route: '/programs?tab=training' },
                   { v: String(stats.news), l: 'Bulletins', icon: '📰', sub: 'Memos', color: '#0ea5e9', route: '/news' },
                 ].map((s, i) => (
                   <div
@@ -1851,22 +1851,22 @@ export default function HomePage() {
               tag: 'Regional NLP AI',
             },
             {
-              icon: '🏛️', title: 'Built for 7 Region VII Institutions',
-              desc: 'One unified platform connecting CIT-University (Host), UP Cebu, USC, DOST-7, DICT-7, DTI-7, and DepEd-7 with unified RBAC and institutional data mesh.',
+              icon: '🏛️', title: 'Built for Region VII Member Institutions',
+              desc: 'One platform for CIT-University (host), UP Cebu, USC, DOST-7, DICT-7, DTI-7 and DepEd-7, with role-based access for guests, members and administrators.',
               grad: 'linear-gradient(135deg, rgba(10, 18, 38, 0.85) 0%, rgba(13, 23, 52, 0.78) 100%)',
               border: 'rgba(56,189,248,0.3)',
               color: '#38bdf8',
               iconGrad: 'linear-gradient(135deg, #0284c7, #0369a1)',
-              tag: 'Multi-HEI Network',
+              tag: 'Multi-Institution',
             },
             {
-              icon: '🔐', title: 'Enterprise-Grade Security',
-              desc: 'OAuth 2.0 RFC 6749, JWT authentication, and RBAC middleware — every access point is verified, auditable, and compliant with Republic Act 10173.',
+              icon: '🔐', title: 'Secure Access',
+              desc: 'JWT sign-in, passwords stored as bcrypt hashes, and a role check on every protected API route.',
               grad: 'linear-gradient(135deg, rgba(10, 18, 38, 0.85) 0%, rgba(20, 16, 48, 0.78) 100%)',
               border: 'rgba(168,85,247,0.3)',
               color: '#c084fc',
               iconGrad: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
-              tag: 'RA 10173 Certified',
+              tag: 'JWT + RBAC',
             },
           ].map((f, i) => (
             <div key={i}
@@ -2019,7 +2019,7 @@ export default function HomePage() {
               </div>
               <div style={{ padding: 22, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: 13.5, lineHeight: 1.7, marginBottom: 18 }}>
-                  The annual summit gathers all Region VII consortium state universities and agency partners for a three-day innovation forum, inter-HEI research showcase, and high-level networking event in Cebu City.
+                  The annual summit gathers all Region VII consortium universities and agency partners for a three-day innovation forum, inter-HEI research showcase, and high-level networking event in Cebu City.
                 </p>
                 <div style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -2161,7 +2161,7 @@ export default function HomePage() {
               { icon: '🦅', title: 'Ask Haribon AI',       sub: 'Regional NLP Assistant · Live',    route: '/chatbot',    color: '#f97316', adminOnly: false },
               { icon: '🔒', title: 'Role-Based Access',    sub: 'GUEST · MEMBER · ADMIN Clearances', route: '/membership', color: '#8b5cf6', adminOnly: false },
               { icon: '📊', title: 'Executive Analytics',  sub: 'Consortium KPIs & seat telemetry', route: '/admin',      color: '#10b981', adminOnly: true  },
-              { icon: '🌐', title: 'OAuth 2.0 Central SSO', sub: 'RFC 6749 Compliant Auth',         route: '/login',      color: '#38bdf8', adminOnly: false },
+              { icon: '🌐', title: 'Secure Sign-In',        sub: 'JWT login for every role',         route: '/login',      color: '#38bdf8', adminOnly: false },
             ].map(f => (
               <div
                 key={f.title}

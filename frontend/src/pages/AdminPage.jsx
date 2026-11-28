@@ -827,7 +827,7 @@ function downloadSystemAuditCSV(stats, telemetry = {}, showToast) {
     ['Open Funding Calls', stats.funding?.open ?? 0, 'DOST / CHED Calls'],
     ['Governance Policies', stats.policies?.active ?? 0, `${stats.policies?.archived ?? 0} Archived`],
     ['System Health', telemetry?.status === 'ok' ? 'Online' : 'Checking', `${telemetry?.latency ?? 0}ms RTT`],
-    ['Statutory Compliance', 'Data Privacy Act (RA 10173)', '100% Certified · Zero Plaintext Storage'],
+    ['Password Storage', 'bcrypt hashes', 'No plain-text passwords stored'],
   ];
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const blob = new Blob([csv], { type: 'text/csv' });
@@ -859,7 +859,7 @@ KEY ACCREDITATION METRICS:
 - Faculty Capacity Development Courses: ${stats?.trainings?.total ?? 0} (${stats?.trainings?.totalEnrolled ?? 0} faculty enrolled)
 - Active Research & R&D Funding Calls: ${stats?.funding?.open ?? 0} calls open
 - Governance Policies in Effect: ${stats?.policies?.active ?? 0} active charters
-- Statutory Compliance: RA 10173 (Data Privacy Act of 2012) - Certified 100%
+- Password storage: bcrypt hashes (no plain-text passwords)
 Generated: ${new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Manila', month: 'long', day: 'numeric', year: 'numeric' })}`;
 
     if (navigator.clipboard) {
@@ -887,10 +887,10 @@ Generated: ${new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Manila', m
       oversight_agencies: ['DOST-7', 'DICT-7', 'DTI-7', 'DepEd-7'],
       accreditation_kpis: stats,
       security_governance: {
-        compliance_standard: 'Republic Act 10173 (Data Privacy Act of 2012)',
-        encryption: 'TLS 1.3 / AES-256',
-        backup_frequency: 'Daily WAL-G Continuous Snapshots',
-        status: 'Compliant'
+        reference_law: 'Republic Act 10173 (Data Privacy Act of 2012)',
+        transport: 'HTTPS (Vercel and Render)',
+        password_storage: 'bcrypt hashes',
+        certification: 'None claimed'
       },
       exported_at: new Date().toISOString()
     };
@@ -942,7 +942,7 @@ Generated: ${new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Manila', m
             </div>
             <div style={{ textAlign: 'right' }}>
               <span style={{ fontSize: 11, fontWeight: 800, color: '#34d399', background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.3)', borderRadius: 6, padding: '3px 8px' }}>
-                ISO 9001 / CHED CMO Compliant
+                Generated from portal data
               </span>
               <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', marginTop: 4 }}>
                 AY 2025–2026 / Fiscal Year 2026
@@ -961,8 +961,8 @@ Generated: ${new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Manila', m
             { label: 'Regional Summits & Symposia', val: stats?.events?.total ?? '—', sub: `${stats?.events?.totalEnrolled ?? 0} registered seats`, icon: '📅', color: '#a855f7' },
             { label: 'Faculty Capacity Modules', val: stats?.trainings?.total ?? '—', sub: `${stats?.trainings?.totalEnrolled ?? 0} faculty enrolled`, icon: '🎓', color: '#f43f5e' },
             { label: 'Active Institutional Grants', val: stats?.funding?.open ?? '—', sub: `${stats?.funding?.total ?? 0} calls archived`, icon: '💰', color: '#10b981' },
-            { label: 'Governance Charters & Policies', val: stats?.policies?.active ?? '—', sub: 'ratified by presidium', icon: '📜', color: '#0ea5e9' },
-            { label: 'Data Privacy (RA 10173)', val: '100% Certified', sub: 'zero plaintext storage', icon: '🔒', color: '#34d399' },
+            { label: 'Governance Charters & Policies', val: stats?.policies?.active ?? '—', sub: 'active policies', icon: '📜', color: '#0ea5e9' },
+            { label: 'Password Storage', val: 'bcrypt', sub: 'no plain-text passwords', icon: '🔒', color: '#34d399' },
           ].map(k => (
             <div key={k.label} style={{
               background: 'rgba(255,255,255,0.035)', border: '1px solid rgba(255,255,255,0.08)',
@@ -1477,10 +1477,10 @@ function SystemHealthModal({ onClose, telemetry = {} }) {
           </div>
           <div>
             <div style={{ color: '#6ee7b7', fontWeight: 900, fontSize: 15 }}>
-              All Central Visayas Systems Operational · Security Grade A+
+              Portal Systems Overview
             </div>
             <div style={{ color: 'rgba(255,255,255,0.65)', fontSize: 12, marginTop: 2 }}>
-              PostgreSQL Sync Active · Region VII Central Node (CIT-U) · RA 10173 Compliant
+              Supabase PostgreSQL · API on Render · front end on Vercel
             </div>
           </div>
         </div>
@@ -1489,10 +1489,8 @@ function SystemHealthModal({ onClose, telemetry = {} }) {
           {[
             { label: 'Database Engine', value: 'Supabase PostgreSQL', status: dbStatusDisplay, icon: '🗄️', color: telemetry.dbStatus === 'connected' ? '#34d399' : '#f87171' },
             { label: 'API Response Latency', value: latencyDisplay, status: telemetry.latency !== null ? (telemetry.latency < 250 ? 'Optimal' : 'Normal') : 'Polling', icon: '⚡', color: '#60a5fa' },
-            { label: 'AI Chatbot NLP', value: 'Haribon v2.4 (Fuzzy Match)', status: '100% Ready', icon: '🦅', color: '#fb923c' },
-            { label: 'Auth & Encryption', value: 'TLS 1.3 / RFC 7519 JWT', status: 'Secured', icon: '🔒', color: '#a78bfa' },
-            { label: 'Statutory Data Privacy', value: 'Republic Act 10173', status: '100% Certified', icon: '🛡️', color: '#34d399' },
-            { label: 'Cloud Backup Engine', value: 'WAL-G Multi-Region', status: 'Continuous Active', icon: '💾', color: '#38bdf8' },
+            { label: 'Chatbot', value: 'Haribon rule-based intent matcher', status: 'Accuracy in Reports', icon: '🦅', color: '#fb923c' },
+            { label: 'Auth & Passwords', value: 'HTTPS · JWT (RFC 7519) · bcrypt', status: 'Enabled', icon: '🔒', color: '#a78bfa' },
             { label: 'File Storage Bucket', value: 'Supabase Storage S3-API', status: 'Healthy', icon: '📦', color: '#38bdf8' },
             { label: 'Active Region Node', value: 'Region VII (Central Visayas)', status: 'CIT-U Host', icon: '🏛️', color: '#f43f5e' },
           ].map(s => (
@@ -2096,7 +2094,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
             Executive Command Dashboard
           </h1>
           <div style={{ color: 'rgba(255, 255, 255, 0.55)', fontSize: 12.5, marginTop: 4 }}>
-            Central Visayas Academic Consortium Operations · 7 Institutional Nodes Connected
+            Central Visayas Academic Consortium Operations · 7 Member Institutions
           </div>
         </div>
 
@@ -2178,17 +2176,17 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
           },
           {
             icon: '🛡️',
-            label: 'Statutory Data Privacy',
-            val: 'Republic Act 10173 Certified',
-            sub: 'Zero Plaintext PII · Strict TLS 1.3 Transport',
+            label: 'Password Storage',
+            val: 'bcrypt hashes',
+            sub: 'HTTPS transport · role-based access',
             color: '#34d399',
             grad: 'linear-gradient(135deg, #059669, #10b981)'
           },
           {
             icon: '⚡',
-            label: 'PostgreSQL Sync Engine',
-            val: telemetry.latency !== null ? `${telemetry.latency}ms Live Round-Trip` : 'Node VII Active',
-            sub: 'Multi-Region Continuous WAL-G Snapshots',
+            label: 'Database (Supabase PostgreSQL)',
+            val: telemetry.latency !== null ? `${telemetry.latency}ms API round-trip` : 'Checking…',
+            sub: 'Measured by the live health check',
             color: '#60a5fa',
             grad: 'linear-gradient(135deg, #1d4ed8, #3b82f6)'
           },
@@ -2452,7 +2450,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
               color: '#34d399',
               icon: '🦁',
               actionLabel: 'Host Config',
-              actionToast: 'CIT-U host node parameters verified and operational.'
+              actionToast: 'Sample record. Manage real agreements in the Partnerships tab.'
             },
             {
               name: 'University of the Philippines Cebu (UP Cebu)',
@@ -2463,7 +2461,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
               color: '#60a5fa',
               icon: '🎓',
               actionLabel: 'View Accord',
-              actionToast: 'UP Cebu collaborative agreement retrieved. Status: Fully compliant.'
+              actionToast: 'Sample record. Manage real agreements in the Partnerships tab.'
             },
             {
               name: 'University of San Carlos (USC)',
@@ -2474,7 +2472,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
               color: '#fbbf24',
               icon: '🦅',
               actionLabel: 'Dispatch Renewal Draft',
-              actionToast: 'Renewal notice and 2026–2029 addendum sent to USC Research Office liaison!'
+              actionToast: 'Sample record. No notice is sent from this panel.'
             },
             {
               name: 'Cebu Technological University (CTU)',
@@ -2485,7 +2483,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
               color: '#c084fc',
               icon: '🛠️',
               actionLabel: 'Review Legal Draft',
-              actionToast: 'Opening CTU-DASIG legal draft terms for administrative review.'
+              actionToast: 'Sample record. Manage real agreements in the Partnerships tab.'
             },
             {
               name: 'DOST Region VII (Central Visayas)',
@@ -2496,7 +2494,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
               color: '#10b981',
               icon: '🔬',
               actionLabel: 'Grant Pipeline',
-              actionToast: 'DOST Region VII collaborative funding pipeline synchronized.'
+              actionToast: 'Sample record. Manage real agreements in the Partnerships tab.'
             },
             {
               name: 'DICT Region VII & DTI Region VII',
@@ -2507,7 +2505,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
               color: '#38bdf8',
               icon: '💻',
               actionLabel: 'Sync Portfolio',
-              actionToast: 'DICT-7 and DTI-7 shared incubation projects refreshed.'
+              actionToast: 'Sample record. Manage real agreements in the Partnerships tab.'
             },
           ].map(m => (
             <div
