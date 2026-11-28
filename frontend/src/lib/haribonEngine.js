@@ -133,7 +133,7 @@ The consortium unites **12 leading academic and government institutions** (7 Uni
 
 ### 🎯 Core Objectives:
 1. **Collaborative Research:** Multi-HEI scientific research funded by DOST-7 Grants-In-Aid.
-2. **Faculty Capability Building:** Certified technical bootcamps in AI, Cloud, and Software Engineering.
+2. **Faculty Capability Building:** Technical bootcamps in AI, Cloud, and Software Engineering.
 3. **Regional Digital Transformation:** Unifying events, policies, and research datasets across Central Visayas.
 
 👉 *Explore active programs on the **[Homepage](/)** or apply in the **[Membership Portal](/membership)**!*`,
@@ -546,7 +546,7 @@ I am **Haribon AI** 🦅, your intelligent assistant. I am fluent in **English**
 How can I help you today? You can ask me about:
 • 🏛️ **DASIG Consortium:** Our mission and 7 member institutions (CIT-U, UP Cebu, USC).
 • 📅 **Events & Summits:** Schedules and instant registration with QR passes.
-• 🎓 **Faculty Development:** Certified training bootcamps.
+• 🎓 **Faculty Development:** Training bootcamps.
 • 💰 **Research Grants:** Open DOST-7 funding calls.
 • 👥 **Membership:** Applying for institutional accreditation.`,
 
@@ -823,7 +823,7 @@ export function solveClientQuery(query, history = [], user = null) {
   } else if (lang === 'tagalog') {
     fallbackReply = `🦅 **Haribon AI — Talino ng Konsorsyum:**\n\nNauunawaan ko ang iyong katanungan tungkol sa **"${raw}"**.\n\nBilang opisyal na virtual assistant ng **DASIG Regional Consortium (Central Visayas)**, maaari kitang gabayan sa mga sumusunod:\n\n• 🏛️ **Tungkol sa DASIG:** Konsorsyum ng CIT-U, UP Cebu, USC, DOST, at DICT.\n• 📅 **Events & Summits:** Iskedyul at pagpaparehistro sa [Programs Module](/programs?tab=events).\n• 🎓 **Faculty Bootcamps:** Pagsasanay sa AI, Web, at pananaliksik.\n• 💰 **Research Grants:** Pondo at tulong pinansyal mula sa DOST-7.\n• 👥 **Membership:** Pagsali bilang opisyal na miyembro sa [Membership](/membership).\n\n💡 *Aling bahagi ang nais mong buksan ngayon?*`;
   } else {
-    fallbackReply = `🦅 **Haribon AI — Consortium Intelligence:**\n\nI processed your inquiry regarding **"${raw}"**.\n\nAs the intelligent assistant for the **DASIG Regional Academic Consortium (Region VII)**, I can directly guide you across our core modules:\n\n• 🏛️ **About DASIG:** Our mission and 7 partner institutions (CIT-U, UP Cebu, USC, CTU, DOST-7, DICT-7, DTI-7, DepEd-7).\n• 📅 **Events & Summits:** Live schedules and instant QR seat booking in the **[Programs Module](/programs?tab=events)**.\n• 🎓 **Faculty Development:** Certified bootcamps and verifiable digital micro-credentials.\n• 💰 **Research Funding:** DOST-7 Grants-In-Aid (GIA) and collaborative funding calls.\n• 👥 **Institutional Membership:** Elevating privileges in the **[Membership Portal](/membership)**.\n\n💡 *Which specific area would you like to explore?*`;
+    fallbackReply = `🦅 **Haribon AI — Consortium Intelligence:**\n\nI processed your inquiry regarding **"${raw}"**.\n\nAs the intelligent assistant for the **DASIG Regional Academic Consortium (Region VII)**, I can directly guide you across our core modules:\n\n• 🏛️ **About DASIG:** Our mission and 7 partner institutions (CIT-U, UP Cebu, USC, CTU, DOST-7, DICT-7, DTI-7, DepEd-7).\n• 📅 **Events & Summits:** Live schedules and instant QR seat booking in the **[Programs Module](/programs?tab=events)**.\n• 🎓 **Faculty Development:** Technical and leadership bootcamps.\n• 💰 **Research Funding:** DOST-7 Grants-In-Aid (GIA) and collaborative funding calls.\n• 👥 **Institutional Membership:** Elevating privileges in the **[Membership Portal](/membership)**.\n\n💡 *Which specific area would you like to explore?*`;
   }
 
   return {
