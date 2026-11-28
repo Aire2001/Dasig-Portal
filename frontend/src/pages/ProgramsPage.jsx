@@ -1400,6 +1400,24 @@ function CancelConfirmModal({ title, subtitle, onConfirm, onCancel, confirming }
   );
 }
 
+// Event dates are stored either as ISO dates (2026-12-12) or as text ("Sep 28, 2026", "Sep 18–20, 2026",
+// "Sep 30 – Oct 2, 2026"). eventDays() turns both into { start, end } as YYYY-MM-DD so they compare correctly.
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const ymd = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const eventDays = (raw) => {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) { const d = `${iso[1]}-${iso[2]}-${iso[3]}`; return { start: d, end: d }; }
+  const t = s.match(/([A-Za-z]{3,})\.?\s+(\d{1,2})(?:\s*[–—-]\s*(?:([A-Za-z]{3,})\.?\s+)?(\d{1,2}))?,?\s+(\d{4})/);
+  if (t) {
+    const m1 = MONTHS[t[1].slice(0, 3).toLowerCase()];
+    const m2 = t[3] ? MONTHS[t[3].slice(0, 3).toLowerCase()] : m1;
+    if (m1 && m2) return { start: ymd(t[5], m1, t[2]), end: ymd(t[5], m2, t[4] || t[2]) };
+  }
+  return null;
+};
+
 /* ═══════════════════════════════════════════════════════════
    CARD COMPONENTS (must be outside any map/render loop)
 ═══════════════════════════════════════════════════════════ */
@@ -1408,8 +1426,9 @@ function EvCard({ ev, idx, registered, onRegister, onViewTicket, onCancel, cance
   const pct  = ev.total > 0 ? Math.min(100, Math.round((ev.enrolled / ev.total) * 100)) : 0;
   const full = ev.total > 0 && ev.enrolled >= ev.total;
   const todayPH = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
-  const closed = (ev.date && String(ev.date).slice(0, 10) < todayPH) ||
-                 (ev.registration_deadline && String(ev.registration_deadline).slice(0, 10) < todayPH);
+  const evDays = eventDays(ev.date);
+  const dlDays = eventDays(ev.registration_deadline);
+  const closed = Boolean((evDays && evDays.end < todayPH) || (dlDays && dlDays.end < todayPH));
   const theme = EV_THEMES[ev?.category] || EV_THEMES.Summit;
   const isMember = user?.role === 'MEMBER' || user?.role === 'ADMIN';
 
@@ -1572,25 +1591,25 @@ function EvCard({ ev, idx, registered, onRegister, onViewTicket, onCancel, cance
           ) : (
             <button
               onClick={onRegister}
-              disabled={full}
+              disabled={full || closed}
               style={{
                 width: '100%',
-                background: full
+                background: (full || closed)
                   ? 'rgba(255,255,255,0.05)'
                   : isMember
                   ? 'linear-gradient(90deg,#059669,#10b981)'
                   : 'linear-gradient(90deg,#f97316,#ea580c)',
-                color: full ? 'rgba(255,255,255,0.3)' : '#fff',
-                border: full ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                color: (full || closed) ? 'rgba(255,255,255,0.3)' : '#fff',
+                border: (full || closed) ? '1px solid rgba(255,255,255,0.08)' : 'none',
                 borderRadius: 10, padding: '9px 14px', fontSize: 13, fontWeight: 800,
-                cursor: full ? 'not-allowed' : 'pointer',
+                cursor: (full || closed) ? 'not-allowed' : 'pointer',
                 fontFamily: 'inherit',
-                boxShadow: full ? 'none' : isMember ? '0 4px 14px rgba(16,185,129,0.35)' : '0 4px 14px rgba(249,115,22,0.35)',
+                boxShadow: (full || closed) ? 'none' : isMember ? '0 4px 14px rgba(16,185,129,0.35)' : '0 4px 14px rgba(249,115,22,0.35)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                 transition: 'all .15s',
               }}
             >
-              {full ? 'Fully Booked' : isMember ? '⚡ Fast RSVP (Member Pass)' : '🎟️ Register (Guest Pass)'}
+              {closed ? 'Registration Closed' : full ? 'Fully Booked' : isMember ? '⚡ Fast RSVP (Member Pass)' : '🎟️ Register (Guest Pass)'}
             </button>
           )}
         </div>
