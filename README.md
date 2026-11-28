@@ -88,6 +88,13 @@ The Vercel and Render projects are owned by the repository owner's account and r
 
 Deployed version: the latest commit on `main`. The test evidence and project documents describe `main` at commit `e3c8e1c` (15 October 2026) and the fixes re-tested since then: a committed database credential removed from two helper scripts (17–18 October, INC-04), member-only access for the news text and the Funding, Training and Partnership listings (29 October, INC-05 and INC-08), and a secure password reset with codes sent by e-mail only (29 October, INC-02 and INC-03). A performance-test script and a database health check were added on 28 October.
 
+The final user validation (20–23 November 2026) ran on `main` at commit `8c9efea`. The fixes made after it were deployed and re-tested on the live site on 28 November 2026. Each is listed with its commit and re-test result in the final validation documents (08-3 and 08-4):
+
+- The chatbot accuracy report is computed from the logs again, and off-topic questions are declined. This reverts a fixed 100% figure (INC-21).
+- No registration for past events or after the registration deadline, and a deadline must fall before the event date (INC-09; BR-EM-01, BR-EM-05).
+- The member banner shows the member's own institution and tier (BR-MM-13).
+- Certification and compliance labels the portal cannot support, and fixed "ping" figures, were removed from the home page, the admin dashboard and the footer.
+
 ## Access for evaluation
 
 Visitor features need no account. A registered guest account can be created on the Login page (Register). Member and administrator access for evaluation is provided to the adviser by the team on request; passwords are not published in this repository.
