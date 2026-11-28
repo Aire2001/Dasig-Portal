@@ -179,14 +179,14 @@ export default function Footer() {
                 borderRadius: 20, padding: '3px 10px', fontSize: 11, fontWeight: 700, color: '#34d399'
               }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981', boxShadow: '0 0 6px #10b981' }} />
-                <span>All Systems Operational</span>
+                <span>Live at dasig-portal.vercel.app</span>
               </div>
               <span style={{ color: 'rgba(255,255,255,0.45)', fontSize: 12, fontWeight: 600 }}>
                 © 2026 Region VII Academic &amp; Government Consortium (DASIG) · Republic of the Philippines
               </span>
               <span style={{ color: 'rgba(255,255,255,0.25)', fontSize: 11 }}>•</span>
               <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 11.5 }}>
-                NPC RA 10173 &amp; DOST-7 Research Framework Compliant
+                Built by Team 40 · IT 411 Capstone, CIT-U
               </span>
             </div>
             <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.35)', fontWeight: 500 }}>
