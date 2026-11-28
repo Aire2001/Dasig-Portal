@@ -1110,7 +1110,7 @@ function AdminHomePage({ navigate, user }) {
                 fontSize: 11, color: '#34d399', background: 'rgba(16,185,129,0.12)',
                 border: '1px solid rgba(16,185,129,0.3)', borderRadius: 7, padding: '3px 10px', fontWeight: 800
               }}>
-                ● 7 Member Institutions
+                ● Consortium Members
               </span>
               <span style={{
                 fontSize: 11, color: '#38bdf8', background: 'rgba(14,165,233,0.12)',

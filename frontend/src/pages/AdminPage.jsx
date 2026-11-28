@@ -2094,7 +2094,7 @@ function DashboardTab({ showToast, setTab, telemetry = {}, refreshOverviewStats,
             Executive Command Dashboard
           </h1>
           <div style={{ color: 'rgba(255, 255, 255, 0.55)', fontSize: 12.5, marginTop: 4 }}>
-            Central Visayas Academic Consortium Operations · 7 Member Institutions
+            Central Visayas Academic Consortium Operations
           </div>
         </div>
 
