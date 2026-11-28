@@ -38,12 +38,19 @@ router.get('/:id', async (req, res) => {
   res.json(data);
 });
 
+// Today's date in the Philippines (YYYY-MM-DD), used for date and deadline rules
+const phToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+const badCapacity = (t) => !Number.isInteger(Number(t)) || Number(t) < 1;
+const badDeadline = (deadline, date) => deadline && date && String(deadline) > String(date);
+
 // POST /api/events — create (ADMIN only)
 router.post('/', verifyToken, requireRole('ADMIN'), async (req, res) => {
   const { title, date, venue, organizer, category, total, description, registration_deadline, start_time, end_time } = req.body;
   if (!title || !date || !venue || !organizer || !category || !total) {
     return res.status(400).json({ error: 'title, date, venue, organizer, category and total are required' });
   }
+  if (badCapacity(total)) return res.status(400).json({ error: 'Capacity must be a whole number of at least 1' });
+  if (badDeadline(registration_deadline, date)) return res.status(400).json({ error: 'Registration deadline cannot be after the event date' });
   const { data, error } = await supabase.from('events').insert({
     title, date, venue, organizer, category,
     enrolled: 0, total: Number(total),
@@ -65,7 +72,11 @@ router.put('/:id', verifyToken, requireRole('ADMIN'), async (req, res) => {
   if (venue !== undefined) updates.venue = venue;
   if (organizer !== undefined) updates.organizer = organizer;
   if (category !== undefined) updates.category = category;
-  if (total !== undefined) updates.total = Number(total);
+  if (total !== undefined) {
+    if (badCapacity(total)) return res.status(400).json({ error: 'Capacity must be a whole number of at least 1' });
+    updates.total = Number(total);
+  }
+  if (badDeadline(registration_deadline, date)) return res.status(400).json({ error: 'Registration deadline cannot be after the event date' });
   if (description !== undefined) updates.description = description;
   if (registration_deadline !== undefined) updates.registration_deadline = registration_deadline || null;
   if (start_time !== undefined) updates.start_time = start_time || null;
@@ -87,10 +98,19 @@ router.delete('/:id', verifyToken, requireRole('ADMIN'), async (req, res) => {
 router.post('/:id/register', verifyToken, async (req, res) => {
   const eventId = Number(req.params.id);
   const { data: ev } = await supabase.from('events')
-    .select('id,enrolled,total,title,date,venue,organizer,category,description,start_time,end_time')
+    .select('id,enrolled,total,title,date,venue,organizer,category,description,start_time,end_time,registration_deadline')
     .eq('id', eventId)
     .single();
   if (!ev) return res.status(404).json({ error: 'Event not found' });
+
+  // BR: no registration for past events or after the registration deadline
+  const today = phToday();
+  if (ev.date && String(ev.date).slice(0, 10) < today) {
+    return res.status(400).json({ error: 'This event has already taken place' });
+  }
+  if (ev.registration_deadline && String(ev.registration_deadline).slice(0, 10) < today) {
+    return res.status(400).json({ error: 'Registration for this event has closed' });
+  }
 
   // Count real registrations from database
   const { count: realEnrolledCount } = await supabase

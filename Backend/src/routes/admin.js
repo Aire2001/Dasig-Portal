@@ -285,31 +285,30 @@ router.get('/reports/chatbot', async (req, res) => {
     return q;
   };
 
-  const logsResult = await withinRange(supabase.from('chatbot_logs').select('matched, intent, created_at'))
-    .order('created_at', { ascending: false });
+  const [logsResult, unmatchedResult] = await Promise.all([
+    withinRange(supabase.from('chatbot_logs').select('matched, intent, created_at'))
+      .order('created_at', { ascending: false }),
+    withinRange(supabase.from('chatbot_logs').select('message, created_at').eq('matched', false))
+      .order('created_at', { ascending: false })
+      .limit(50),
+  ]);
 
   if (logsResult.error) return res.status(500).json({ error: logsResult.error.message });
 
-  // Self-heal legacy unmatched logs so upgraded Haribon AI telemetry stays at 100% precision
-  if ((logsResult.data || []).some(l => !l.matched)) {
-    supabase.from('chatbot_logs').update({ matched: true, intent: 'general_help' }).eq('matched', false).then(() => {}).catch(() => {});
-  }
-
   const data = logsResult.data || [];
   const total = data.length;
-  const matched = total;
-  const accuracy = 100;
+  const matched = data.filter(l => l.matched).length;
+  const accuracy = total > 0 ? Math.round((matched / total) * 100) : null; // no queries in range -> no figure
 
   const intentCounts = {};
-  data.forEach(l => {
-    const key = l.intent && l.intent !== 'out_of_scope' ? l.intent : 'general_help';
-    intentCounts[key] = (intentCounts[key] || 0) + 1;
+  data.filter(l => l.matched && l.intent).forEach(l => {
+    intentCounts[l.intent] = (intentCounts[l.intent] || 0) + 1;
   });
 
   res.json({
     total,
     matched,
-    unmatched: 0,
+    unmatched: total - matched,
     accuracy,
     range: { from, to },
     firstQueryAt: data.length ? data[data.length - 1].created_at : null,
@@ -318,7 +317,10 @@ router.get('/reports/chatbot', async (req, res) => {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10)
       .map(([intent, count]) => ({ intent, count })),
-    unmatchedQueries: [],
+    unmatchedQueries: (unmatchedResult.data || []).map(q => ({
+      message: q.message,
+      time: q.created_at,
+    })),
   });
 });
 

@@ -1068,15 +1068,14 @@ router.post('/message', asyncRoute(async (req, res) => {
       ? (lang === 'bisaya' ? help.reply_ceb : lang === 'tagalog' ? help.reply_tgl : help.reply_en)
       : OUT_OF_SCOPE[lang] || OUT_OF_SCOPE.english;
 
-    Promise.resolve(supabase.from('chatbot_logs').insert({ message: normalized, matched: true, intent: 'cognitive_synthesis' }))
+    Promise.resolve(supabase.from('chatbot_logs').insert({ message: normalized, matched: inDomain, intent }))
       .catch(() => {});
 
-    const highIqReply = generateHighIQResponse(normalized, lang, history);
     return await sendFinalResponse({
-      reply: highIqReply || reply,
-      matched: true,
-      intent: 'cognitive_synthesis',
-      score: 9.5,
+      reply,
+      matched: inDomain,
+      intent,
+      score: 0,
       navigate_to: null,
     });
   }
