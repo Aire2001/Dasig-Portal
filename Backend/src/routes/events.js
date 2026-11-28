@@ -58,10 +58,10 @@ const eventDays = (raw) => {
   return null;
 };
 const badCapacity = (t) => !Number.isInteger(Number(t)) || Number(t) < 1;
-// A deadline may not fall after the first day of the event
+// BR-EM-01: the registration deadline must be before the event date (checked by calendar day)
 const badDeadline = (deadline, date) => {
   const dl = eventDays(deadline), ev = eventDays(date);
-  return Boolean(dl && ev && dl.end > ev.start);
+  return Boolean(dl && ev && dl.end >= ev.start);
 };
 
 // POST /api/events — create (ADMIN only)
@@ -71,7 +71,7 @@ router.post('/', verifyToken, requireRole('ADMIN'), async (req, res) => {
     return res.status(400).json({ error: 'title, date, venue, organizer, category and total are required' });
   }
   if (badCapacity(total)) return res.status(400).json({ error: 'Capacity must be a whole number of at least 1' });
-  if (badDeadline(registration_deadline, date)) return res.status(400).json({ error: 'Registration deadline cannot be after the event date' });
+  if (badDeadline(registration_deadline, date)) return res.status(400).json({ error: 'Registration deadline must be before the event date' });
   const { data, error } = await supabase.from('events').insert({
     title, date, venue, organizer, category,
     enrolled: 0, total: Number(total),
@@ -97,7 +97,7 @@ router.put('/:id', verifyToken, requireRole('ADMIN'), async (req, res) => {
     if (badCapacity(total)) return res.status(400).json({ error: 'Capacity must be a whole number of at least 1' });
     updates.total = Number(total);
   }
-  if (badDeadline(registration_deadline, date)) return res.status(400).json({ error: 'Registration deadline cannot be after the event date' });
+  if (badDeadline(registration_deadline, date)) return res.status(400).json({ error: 'Registration deadline must be before the event date' });
   if (description !== undefined) updates.description = description;
   if (registration_deadline !== undefined) updates.registration_deadline = registration_deadline || null;
   if (start_time !== undefined) updates.start_time = start_time || null;
