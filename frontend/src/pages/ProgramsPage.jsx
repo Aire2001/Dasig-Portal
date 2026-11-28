@@ -1407,6 +1407,9 @@ function EvCard({ ev, idx, registered, onRegister, onViewTicket, onCancel, cance
   const [hov, setHov] = useState(false);
   const pct  = ev.total > 0 ? Math.min(100, Math.round((ev.enrolled / ev.total) * 100)) : 0;
   const full = ev.total > 0 && ev.enrolled >= ev.total;
+  const todayPH = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+  const closed = (ev.date && String(ev.date).slice(0, 10) < todayPH) ||
+                 (ev.registration_deadline && String(ev.registration_deadline).slice(0, 10) < todayPH);
   const theme = EV_THEMES[ev?.category] || EV_THEMES.Summit;
   const isMember = user?.role === 'MEMBER' || user?.role === 'ADMIN';
 
@@ -1501,7 +1504,7 @@ function EvCard({ ev, idx, registered, onRegister, onViewTicket, onCancel, cance
         <div style={{ marginBottom: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
             <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>
-              {full ? '🔴 No seats remaining' : pct > 80 ? '🟡 Filling up quickly' : '🟢 Open for registration'}
+              {closed ? '⚫ Registration closed' : full ? '🔴 No seats remaining' : pct > 80 ? '🟡 Filling up quickly' : '🟢 Open for registration'}
             </span>
             <span style={{ fontSize: 11.5, color: full ? '#f87171' : pct > 80 ? '#fcd34d' : '#6ee7b7', fontWeight: 700 }}>
               {ev.enrolled} / {ev.total} seats

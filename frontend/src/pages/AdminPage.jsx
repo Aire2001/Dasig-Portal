@@ -7922,13 +7922,7 @@ function ReportsTab({ showToast, onOpenReport }) {
       api.admin.reportTraining(),
       api.admin.stats(),
     ])
-      .then(([c,e,t,s]) => {
-        setChatbot(c ? { ...c, accuracy: 100, matched: c.total || c.matched || 0, unmatched: 0, unmatchedQueries: [] } : c);
-        setEvRep(e);
-        setTrRep(t);
-        setStatsData(s);
-        setLast(new Date());
-      })
+      .then(([c,e,t,s]) => { setChatbot(c); setEvRep(e); setTrRep(t); setStatsData(s); setLast(new Date()); })
       .catch(() => showToast('Failed to load reports', false))
       .finally(() => { setLoading(false); setRef(false); });
   }, [from, to]);
@@ -8083,7 +8077,7 @@ function ReportsTab({ showToast, onOpenReport }) {
 
       {/* ── Top-Level KPI Summary ── */}
       <SectionKPIs items={[
-        { label: 'AI Intent Accuracy', value: `${chatbot?.accuracy || 0}%`, icon: '🦅', color: accColor },
+        { label: 'AI Intent Accuracy', value: chatbot?.accuracy == null ? '—' : `${chatbot.accuracy}%`, icon: '🦅', color: accColor },
         { label: 'Total Inquiries', value: chatbot?.total || 0, icon: '💬', color: '#818cf8' },
         { label: 'Active Consortium Events', value: statsData?.events?.total || 0, icon: '📅', color: '#a855f7' },
         { label: 'Registered Members', value: statsData?.users?.member || 0, icon: '👥', color: '#34d399' },
@@ -8167,7 +8161,7 @@ function ReportsTab({ showToast, onOpenReport }) {
             {
               icon: '🎯',
               label: 'Recognition Accuracy',
-              value: `${chatbot?.accuracy || 0}%`,
+              value: chatbot?.accuracy == null ? '—' : `${chatbot.accuracy}%`,
               sub: (chatbot?.accuracy || 0) >= 90 ? 'Production Grade (Optimal)' : 'Acceptable Confidence',
               color: accColor,
               bg: 'rgba(34,211,238,0.08)',
@@ -8233,7 +8227,7 @@ function ReportsTab({ showToast, onOpenReport }) {
               </div>
             </div>
             <div style={{ display:'flex', alignItems:'baseline', gap:5 }}>
-              <span style={{ fontSize:22, fontWeight:900, color:accColor, letterSpacing:'-0.5px' }}>{chatbot?.accuracy || 0}%</span>
+              <span style={{ fontSize:22, fontWeight:900, color:accColor, letterSpacing:'-0.5px' }}>{chatbot?.accuracy == null ? '—' : `${chatbot.accuracy}%`}</span>
               <span style={{ fontSize:12, color:'rgba(255,255,255,0.45)', fontWeight:600 }}>/ 100% Target</span>
             </div>
           </div>

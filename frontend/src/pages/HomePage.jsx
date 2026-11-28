@@ -460,7 +460,7 @@ const ADMIN_MODULES = [
     title: 'Reports & Analytics',
     shortTitle: 'Haribon & Audit Logs',
     desc: 'Inspect consortium telemetry, Haribon AI query performance, event utilization, and regional growth metrics.',
-    tags: ['100% Accuracy', 'Central Visayas', 'Live Telemetry'],
+    tags: ['Scoped to DASIG', 'Central Visayas', 'Live Telemetry'],
     icon: '📊',
     tab: 'reports',
     color: '#a855f7',
@@ -1282,7 +1282,7 @@ export default function HomePage() {
               </div>
 
               <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: 12.5, fontWeight: 700 }}>
-                {user?.institution ? (user.institution.toLowerCase().includes('cebu') ? user.institution : `${user.institution} — University of the Philippines Cebu`) : 'Region VII Academic Node'}
+                {user?.institution || 'Region VII Academic Node'}
               </span>
 
               <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
@@ -1292,7 +1292,7 @@ export default function HomePage() {
                 background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
                 borderRadius: 6, padding: '2px 8px'
               }}>
-                Tier 2 Clearances
+                {user?.tier ? `${user.tier} Member` : (user?.role === 'ADMIN' ? 'Administrator' : 'Member')}
               </span>
             </div>
 
@@ -1621,7 +1621,7 @@ export default function HomePage() {
                   boxShadow: '0 2px 10px rgba(16,185,129,0.15)'
                 }}>
                   <span className="live-pulse" style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }} />
-                  100% Precision
+                  Online
                 </span>
               </div>
 

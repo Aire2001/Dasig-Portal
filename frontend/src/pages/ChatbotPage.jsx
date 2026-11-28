@@ -791,15 +791,12 @@ export default function ChatbotPage() {
       }));
 
     try {
-      const rawRes = await api.chatbot.send(trimmed, historyPayload, activeLang);
-      const clientFallback = solveClientQuery(trimmed, historyPayload, user);
-      const useFallback = (!rawRes?.matched || rawRes?.intent === 'out_of_scope' || rawRes?.intent === 'general_help') && clientFallback;
-      const res = useFallback ? { ...rawRes, ...clientFallback, matched: true } : { ...rawRes, matched: true };
+      const res = await api.chatbot.send(trimmed, historyPayload, activeLang);
       const newTotal = totalAsked + 1;
-      const newMatched = totalMatched + 1;
+      const newMatched = totalMatched + (res.matched ? 1 : 0);
       setTotalAsked(newTotal);
       setTotalMatched(newMatched);
-      setMatchRate(100);
+      setMatchRate(Math.round((newMatched / newTotal) * 100));
       setHasReplied(true);
       setThinking(false);
 
@@ -814,7 +811,7 @@ export default function ChatbotPage() {
       const botTemplate = {
         from: 'bot',
         intent: res.intent,
-        matched: true,
+        matched: res.matched,
         followups: res.followups || [],
         suggestions: res.suggestions || [],
         navigate_to: res.navigate_to || null,
@@ -1828,7 +1825,7 @@ export default function ChatbotPage() {
               marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10,
             }}>
               {[
-                { icon: '🎯', title: '100% Accuracy', desc: 'Precision NLP intent recognition scoped to DASIG knowledge' },
+                { icon: '🎯', title: 'Scoped Answers', desc: 'Intent recognition scoped to DASIG knowledge; accuracy is measured in the admin Reports tab' },
                 { icon: '⚡', title: 'Instant Replies', desc: 'Powered by a scored keyword-matching NLP engine' },
                 { icon: '🔒', title: 'DASIG-Scoped', desc: 'Only answers consortium-related queries' },
               ].map(s => (
